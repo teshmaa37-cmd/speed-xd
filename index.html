@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>speed-xd</title>
+    <meta name="description" content="Run, jump, dig through blocks, and build quick bridges to reach the portal as fast as you can." />
+    <meta property="og:title" content="speed-xd" />
+    <meta property="og:description" content="Run, jump, dig through blocks, and build quick bridges to reach the portal as fast as you can." />
+    <meta property="og:image" content="/speed-xd-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/png" href="/speed-xd-icon.png" />
+    <link rel="apple-touch-icon" href="/speed-xd-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;700;800&family=Pixelify+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+    <!-- Official Poki HTML5 SDK v2 (loaded on approved Poki hosts or with ?poki=1) -->
+    <script>
+      (function () {
+        // Prevent browser scrolling on gameplay keys (Space & Arrow keys)
+        var BLOCKED_KEYS = {
+          Space: true,
+          ArrowUp: true,
+          ArrowDown: true,
+          ArrowLeft: true,
+          ArrowRight: true,
+        };
+        window.addEventListener(
+          'keydown',
+          function (e) {
+            if (BLOCKED_KEYS[e.code] || BLOCKED_KEYS[e.key] || e.key === ' ') {
+              e.preventDefault();
+            }
+          },
+          { passive: false }
+        );
+
+        var host = (window.location.hostname || '').toLowerCase();
+        var isPokiHost =
+          host === 'poki.com' ||
+          host.endsWith('.poki.com') ||
+          host === 'poki-gdn.com' ||
+          host.endsWith('.poki-gdn.com') ||
+          host === 'poki.io' ||
+          host.endsWith('.poki.io');
+        var forcePoki = /(?:^|[?&])poki=1(?:&|$)/.test(window.location.search || '');
+
+        window.__POKI_READY__ = false;
+        window.__POKI_BLOCKED__ = false;
+
+        if (!isPokiHost && !forcePoki) {
+          // Clean local/preview mode: avoid triggering Poki's unauthorized-host alert
+          window.__POKI_BLOCKED__ = true;
+          window.PokiSDK = {
+            init: function () { return Promise.resolve(); },
+            gameLoadingFinished: function () {},
+            gameplayStart: function () {},
+            gameplayStop: function () {},
+            commercialBreak: function (onStart) {
+              if (typeof onStart === 'function') onStart();
+              return Promise.resolve();
+            },
+          };
+          return;
+        }
+
+        var script = document.createElement('script');
+        script.src = 'https://game-cdn.poki.com/scripts/v2/poki-sdk.js';
+        script.async = true;
+        script.onload = function () {
+          var sdk = window.PokiSDK;
+          if (sdk && typeof sdk.init === 'function') {
+            sdk
+              .init()
+              .then(function () {
+                window.__POKI_READY__ = true;
+              })
+              .catch(function () {
+                window.__POKI_READY__ = false;
+                window.__POKI_BLOCKED__ = true;
+              });
+          } else {
+            window.__POKI_BLOCKED__ = true;
+          }
+        };
+        script.onerror = function () {
+          window.__POKI_READY__ = false;
+          window.__POKI_BLOCKED__ = true;
+        };
+        document.head.appendChild(script);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

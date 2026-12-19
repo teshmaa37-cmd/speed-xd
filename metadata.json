@@ -1,0 +1,6 @@
+{
+  "name": "speed-xd",
+  "description": "A fast-paced 2D voxel mining and speedrunning platformer inspired by block-building adventures.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
